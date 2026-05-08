@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hi-Ho Silver — PPC Strategy & Projection Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f6fa;
+  --surface: #ffffff;
+  --surface2: #eef0f6;
+  --border: #dde1ec;
+  --text: #0f1117;
+  --muted: #6b7080;
+  --accent: #2563eb;
+  --accent2: #d97706;
+  --green: #059669;
+  --red: #dc2626;
+  --purple: #7c3aed;
+  --shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; font-size: 15px; }
+
+/* COVER */
+.cover {
+  min-height: 320px;
+  background: linear-gradient(135deg, #1e3a5f 0%, #1d4ed8 50%, #1e40af 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 64px 56px 56px;
+  position: relative;
+  overflow: hidden;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  top: -120px; right: -80px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cover::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; left: 200px;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cover-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #bfdbfe;
+  margin-bottom: 16px;
+}
+.cover h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #ffffff, #bfdbfe);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.cover-sub {
+  font-size: 16px;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 32px;
+}
+.cover-tags {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.05em;
+  border: 1px solid;
+}
+.tag-blue { border-color: rgba(79,142,247,0.4); color: var(--accent); background: rgba(37,99,235,0.06); }
+.tag-yellow { border-color: rgba(247,201,79,0.4); color: var(--accent2); background: rgba(217,119,6,0.06); }
+.tag-green { border-color: rgba(62,207,142,0.4); color: var(--green); background: rgba(5,150,105,0.06); }
+.tag-red { border-color: rgba(247,95,95,0.4); color: var(--red); background: rgba(220,38,38,0.06); }
+.tag-purple { border-color: rgba(167,139,250,0.4); color: var(--purple); background: rgba(124,58,237,0.06); }
+
+/* LAYOUT */
+.container { max-width: 980px; margin: 0 auto; padding: 56px 40px; }
+
+/* SECTION */
+.section { margin-bottom: 60px; }
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.section-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: #1d4ed8;
+  letter-spacing: 0.12em;
+  background: rgba(37,99,235,0.08);
+  border: 1px solid rgba(37,99,235,0.2);
+  padding: 3px 9px;
+  border-radius: 3px;
+}
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f1117;
+}
+
+p { margin-bottom: 12px; color: #1f2937; font-size: 14.5px; }
+strong { color: #0f1117; }
+
+/* CARDS */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin: 14px 0;
+}
+.card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #0f1117;
+}
+
+/* STAT GRID */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 20px 0;
+}
+@media (max-width: 700px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 16px;
+  text-align: center;
+}
+.stat-value {
+  font-family: 'Syne', sans-serif;
+  font-size: 26px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+.stat-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: #374151;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* CALLOUT */
+.callout {
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 14px 0;
+  font-size: 14px;
+  line-height: 1.65;
+  border-left: 3px solid;
+}
+.callout.blue { background: rgba(37,99,235,0.06); border-color: var(--accent); }
+.callout.green { background: rgba(5,150,105,0.06); border-color: var(--green); }
+.callout.yellow { background: rgba(217,119,6,0.06); border-color: var(--accent2); }
+.callout.red { background: rgba(220,38,38,0.06); border-color: var(--red); }
+.callout.purple { background: rgba(124,58,237,0.06); border-color: var(--purple); }
+.callout-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.callout.blue .callout-title { color: #1d4ed8; }
+.callout.green .callout-title { color: #065f46; }
+.callout.yellow .callout-title { color: #92400e; }
+.callout.red .callout-title { color: #991b1b; }
+.callout.purple .callout-title { color: #5b21b6; }
+
+/* TABLE */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 16px 0;
+  background: var(--surface);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+thead th {
+  background: #e8ecf5;
+  color: #1e2a3a;
+  padding: 10px 14px;
+  text-align: left;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+  border-bottom: 1px solid var(--border);
+}
+tbody td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  color: #1f2937;
+  vertical-align: top;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: rgba(0,0,0,0.025); }
+
+/* TWO COL */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+@media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
+
+/* PHASE BLOCK */
+.phase-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 16px 0;
+}
+.phase-header {
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.phase-num {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.phase-body { padding: 16px 20px; }
+
+/* PROJECTION TABLE SPECIAL */
+.proj-table thead th { background: #f1f3f9; }
+.proj-highlight { color: var(--green); font-weight: 700; }
+.proj-muted { color: rgba(255,255,255,0.7); }
+
+/* KW PILL */
+.kw-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.kw-row:last-child { border-bottom: none; }
+.kw-name { flex: 1; color: #111827; font-weight: 500; }
+.kw-sv {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  min-width: 60px;
+  text-align: right;
+}
+.kw-bid {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--accent2);
+  min-width: 50px;
+  text-align: right;
+}
+.kw-tag {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 3px;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.05em;
+  min-width: 52px;
+  text-align: center;
+}
+.kw-exact { background: rgba(37,99,235,0.1); color: var(--accent); }
+.kw-phrase { background: rgba(124,58,237,0.1); color: var(--purple); }
+.kw-broad { background: rgba(217,119,6,0.1); color: var(--accent2); }
+
+ul, ol { padding-left: 20px; margin: 8px 0; }
+li { margin-bottom: 6px; color: #1f2937; font-size: 14px; }
+li strong { color: #0f1117; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-eyebrow">AMZ One Step — Internal Strategy Document</div>
+  <h1>Hi-Ho Silver Pet<br>PPC Strategy & Projection</h1>
+  <div class="cover-sub">15 PPM Colloidal Silver for Pets — US Launch Plan | May 2026</div>
+  <div class="cover-tags">
+    <span class="tag tag-blue">ASIN: B0F9Z3SPH3</span>
+    <span class="tag tag-yellow">Price: $38.99</span>
+    <span class="tag tag-green">Rating: 4.6★ (Vine)</span>
+    <span class="tag tag-red">Market: $1.6M/mo</span>
+    <span class="tag tag-purple">2-Month Roadmap</span>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- SECTION 1: MARKET OVERVIEW -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <span class="section-title">Market Overview & Our Position</span>
+  </div>
+
+  <p>Based on Helium 10 X-Ray data across both the broad colloidal silver market (97 ASINs) and the targeted <strong>"colloidal silver for dogs" keyword</strong> (48 ASINs), this is a substantial and growing market — but it's more competitive at the pet-specific level than the broad category suggests. A new brand, SILVER GRADE, has demonstrated that new entrants <em>can</em> scale rapidly here. Here's the full landscape.</p>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-value" style="color:#1e3a8a">$1.69M</div>
+      <div class="stat-label">Monthly Market Revenue</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" style="color:#92400e">79,568</div>
+      <div class="stat-label">Monthly Units Sold</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" style="color:#065f46">$22.75</div>
+      <div class="stat-label">Avg Market Price</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" style="color:#5b21b6">4.6★</div>
+      <div class="stat-label">Avg Market Rating</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="callout red">
+      <div class="callout-title">⚠ Competitive Reality</div>
+      <strong>Sovereign Silver</strong> alone holds ~34% of market revenue. They have 45,959 reviews across parent ASINs and a 4.7★ rating built over 15+ years. <strong>Silver Miracles</strong> leads by volume at 11,221 units/month at $15.99. These are deeply moated positions we are NOT competing with head-on.
+    </div>
+    <div class="callout green">
+      <div class="callout-title">✓ Our Opportunity</div>
+      Hi-Ho Silver is <strong>priced at $38.99</strong> — at the premium end of the market, aligned with value-positioning. Our differentiation is the <strong>pet-specific formulation</strong> — a sub-niche where Sovereign Silver doesn't have a dedicated product. Most of the market is human-use colloidal silver.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Top Competitors At a Glance</div>
+    <table>
+      <thead><tr><th>Brand</th><th>ASIN Sales/mo</th><th>Revenue/mo</th><th>Price</th><th>Rating</th><th>Reviews</th><th>Our Advantage</th></tr></thead>
+      <tbody>
+        <tr><td>Silver Miracles</td><td>11,221</td><td>$179K</td><td>$15.99</td><td>4.5★</td><td>12,378</td><td>Gel format, low price point — different use case to our liquid spray</td></tr>
+        <tr><td>Sovereign Silver</td><td>7,536</td><td>$155K</td><td>$19.99</td><td>4.7★</td><td>45,959</td><td>Human supplement, no dedicated pet SKU</td></tr>
+        <tr><td><strong>SILVER GRADE ⚠</strong></td><td><strong>5,334</strong></td><td><strong>$108K</strong></td><td><strong>$20.49</strong></td><td><strong>4.5★</strong></td><td><strong>1,721</strong></td><td><strong>Launched Sep 2025 — fastest-growing new entrant. Pet-specific wound spray. Direct threat at our use case. Now has 4 SKUs doing combined ~10K units/mo.</strong></td></tr>
+        <tr><td>Absorbine Silver Honey</td><td>6,860</td><td>$165K</td><td>$24.09</td><td>4.7★</td><td>3,101</td><td>Manuka Honey + Silver blend — strong pet wound care brand. Dominant in the hot spot segment.</td></tr>
+        <tr><td>Holistic Pet Care</td><td>636</td><td>$28K</td><td>$44.99</td><td>4.4★</td><td>234</td><td>Premium-priced colloidal silver for pets — closest positioning to us</td></tr>
+        <tr><td>Triquetra Health</td><td>4,614</td><td>$105K</td><td>$22.97</td><td>4.6★</td><td>7,650</td><td>Human-use focus; appears in this search due to broad silver positioning</td></tr>
+        <tr><td><strong>Hi-Ho Silver (Ours)</strong></td><td>14</td><td>$532</td><td>$38.99</td><td>4.6★</td><td>3 (Vine)</td><td>Pet-dedicated, 500ml value size, USA-made, premium 15 PPM</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout yellow">
+    <div class="callout-title">⚡ Key Strategic Insight — Updated from Dog-Specific Market Data</div>
+    The "colloidal silver for dogs" keyword X-Ray reveals a more competitive picture than the broad silver market. <strong>SILVER GRADE</strong> launched in June 2025 and now has 4 SKUs collectively doing ~10,800 units/month at $18–22 — proving the pet-specific silver niche is actively growing and attracting new entrants. <strong>Absorbine Silver Honey</strong> dominates the hot spot/wound care segment with 3 SKUs at 12,000+ combined units. Our price ($38.99) puts us in the <strong>Over $35 bracket — which does only 2,439 units/month across 6 ASINs</strong>. This is a smaller audience but commands $100K+/month in revenue at higher margins. The 500ml value-size angle is our clearest differentiator from the 4oz spray competitors flooding the $15–22 range.
+  </div>
+</div>
+
+<!-- SECTION 2: KEYWORD STRATEGY OVERVIEW -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <span class="section-title">Keyword & Targeting Strategy Overview</span>
+  </div>
+
+  <p>Our keyword approach is structured around three tiers based on intent specificity and competitive density. We are running this as a <strong>3-campaign-type structure</strong> from day one, with budgets and aggression calibrated to our current rating and review count.</p>
+
+  <div class="callout blue">
+    <div class="callout-title">Campaign Structure Overview</div>
+    We will run <strong>Sponsored Products (SP)</strong> as our primary vehicle — both exact/phrase for control and auto for discovery. <strong>Sponsored Brands (SB)</strong> will be introduced in Month 2 once we have a few more Vine reviews and a stronger visual story to tell. <strong>Sponsored Display (SD)</strong> will be used for competitor conquesting and retargeting once we have baseline data.
+  </div>
+
+  <div class="two-col">
+    <div class="phase-block">
+      <div class="phase-header" style="background:rgba(37,99,235,0.06);">
+        <div class="phase-num" style="background:rgba(37,99,235,0.12);color:var(--accent);">SP</div>
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:#111827;">Sponsored Products</div>
+          <div style="font-size:12px;color:#4b5563;">Primary campaign type — Month 1 & 2</div>
+        </div>
+      </div>
+      <div class="phase-body">
+        <ul>
+          <li><strong>Exact Match</strong> — Core silver + pet keywords. Full bid control, zero wasted spend.</li>
+          <li><strong>Phrase Match</strong> — Mid-tier pet health terms. Captures intent variations.</li>
+          <li><strong>Broad Match</strong> — Limited use. Only for top 5–8 core terms to mine new search terms.</li>
+          <li><strong>Auto Campaign</strong> — Separate, low-budget discovery campaign running parallel. Harvested search terms feed exact campaigns weekly.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="phase-block">
+      <div class="phase-header" style="background:rgba(124,58,237,0.06);">
+        <div class="phase-num" style="background:rgba(124,58,237,0.12);color:var(--purple);">SB/SD</div>
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:#111827;">Sponsored Brands + Display</div>
+          <div style="font-size:12px;color:#4b5563;">Month 2 introduction</div>
+        </div>
+      </div>
+      <div class="phase-body">
+        <ul>
+          <li><strong>SB Video</strong> (Month 2) — Short 15–30s video ad targeting "colloidal silver" + "hot spot treatment for dogs." Video ads have significantly lower CPCs and higher visibility.</li>
+          <li><strong>SB Headlines</strong> (Month 2) — Brand awareness on branded + category search terms.</li>
+          <li><strong>SD Competitor Targeting</strong> — Run display ads on competitor PDPs (Sovereign Silver, Silver Miracles) to capture shoppers already in the category.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Keyword Tier Structure</div>
+    <table>
+      <thead><tr><th>Tier</th><th>Type</th><th>Examples</th><th>Match Types</th><th>Bid Strategy</th><th>Goal</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="tag tag-blue" style="font-size:11px;">Tier 1 — Core</span></td>
+          <td>Direct category</td>
+          <td>colloidal silver, colloidal silver liquid, colloidal silver spray, nano silver</td>
+          <td>Exact + Phrase</td>
+          <td>Competitive — bid at or above suggested</td>
+          <td>Capture category-aware buyers</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-purple" style="font-size:11px;">Tier 2 — Pet Use Case</span></td>
+          <td>Problem/symptom</td>
+          <td>hot spot treatment for dogs, dog wound care, dog ear drops, ear infection treatment for dogs, dog antiseptic spray</td>
+          <td>Phrase + Exact</td>
+          <td>Moderate — target top-of-page but monitor CVR closely</td>
+          <td>Reach buyers with specific pet problems our product solves</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-yellow" style="font-size:11px;">Tier 3 — Silver-Pet</span></td>
+          <td>Hyper-specific</td>
+          <td>colloidal silver for dogs, colloidal silver for cats, colloidal silver for pets, silver honey for dogs</td>
+          <td>Exact</td>
+          <td>Aggressive — these are our highest-converting terms</td>
+          <td>Own the pet-silver crossover. Direct category buyers with highest purchase intent.</td>
+        </tr>
+        <tr>
+          <td><span class="tag tag-green" style="font-size:11px;">Tier 4 — Discovery</span></td>
+          <td>Auto + broad</td>
+          <td>Auto campaign targeting; broad match on 5–6 seed terms</td>
+          <td>Auto / Broad</td>
+          <td>Conservative — low bids, $8–12/day budget cap</td>
+          <td>Keyword discovery. New search terms harvested weekly into exact campaigns.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Match Type Rationale</div>
+    <p style="margin:0 0 10px;">Given our early stage (3 reviews, limited data), we are prioritizing <strong>control over scale</strong>. Here's how we think about match types:</p>
+    <ul>
+      <li><strong>Exact Match is our foundation.</strong> For every keyword we're confident about, exact match ensures we only pay when the search query is precisely what we're targeting. No wasted spend on tangentially related searches. This is critical while our CVR is still being established.</li>
+      <li><strong>Phrase Match is our reach layer.</strong> It captures modifier variations ("best hot spot treatment for dogs," "natural hot spot treatment for dogs") without completely opening the floodgates. Used on Tier 1 and Tier 2 with reasonable bids.</li>
+      <li><strong>Broad Match is used sparingly.</strong> Only on 5–6 known-good seed keywords specifically to mine search term data. Budget-capped tightly. Any broad match search term converting at a profitable rate gets added as exact immediately.</li>
+      <li><strong>Auto campaigns run in parallel.</strong> Set to "close match" and "substitutes" targeting initially. "Loose match" and "complements" turned off until we have data. Auto campaigns are treated as research — not primary revenue drivers.</li>
+    </ul>
+  </div>
+
+  <div class="callout purple">
+    <div class="callout-title">Competitor ASIN Targeting (ASIN Targeting Campaigns)</div>
+    In Month 1, we will set up a dedicated ASIN targeting campaign against the top 10–15 competitor PDPs identified in X-Ray data — particularly <strong>Silver Miracles (B00830D9XO)</strong>, <strong>SILVER GRADE (B0FSF5YVRP)</strong>, <strong>Absorbine Silver Honey (B09V3GHJYF)</strong>, and <strong>Holistic Pet Care (B00KZ14WM6)</strong>. SILVER GRADE is a priority — they're the fastest-growing pet-silver brand, and their shoppers are exactly our target buyer. Holistic Pet Care at $37.50 is the closest price-match competitor. When a shopper is on their page and sees our ad, we position as the <em>pet-specific, USA-made premium alternative</em>. Bid conservatively ($0.50–$0.90 per click) since conversion is lower on competitor pages, but it builds brand visibility at low cost.
+  </div>
+</div>
+
+<!-- SECTION 3: BUDGET STRUCTURE -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <span class="section-title">Budget Allocation & Campaign Structure</span>
+  </div>
+
+  <p>Based on the market's average suggested bid of <strong>$1.95 (keywords SV≥500)</strong> and our product price of $38.99, we need a budget that generates enough impressions to build data while keeping ACOS manageable. The total budget is set at <strong>$1,000–1,500/month</strong> — enough to generate meaningful data without overexposing a listing that's still building reviews. Below is the recommended structure for Month 1.</p>
+
+  <div class="callout yellow">
+    <div class="callout-title">Budget Philosophy for Month 1</div>
+    At our current review count (3 Vine reviews), we are not yet in a position to spend aggressively and expect strong ROAS. Month 1 is about <strong>data acquisition + organic rank seeding</strong>, not maximum sales volume. Every dollar spent in Month 1 generates data that makes Month 2 dramatically more efficient. We are investing in learning, not expecting immediate profitability.
+  </div>
+
+  <table>
+    <thead><tr><th>Campaign</th><th>Type</th><th>Daily Budget</th><th>Match Types</th><th>Focus</th></tr></thead>
+    <tbody>
+      <tr><td>SP — Core Silver (Exact)</td><td>SP Manual</td><td>$8–12/day</td><td>Exact</td><td>colloidal silver, colloidal silver liquid, colloidal silver spray, nano silver</td></tr>
+      <tr><td>SP — Pet Use Case (Phrase)</td><td>SP Manual</td><td>$10–15/day</td><td>Phrase + Exact</td><td>hot spot treatment, dog wound care, ear drops for dogs, dog antiseptic spray</td></tr>
+      <tr><td>SP — Silver+Pet (Exact)</td><td>SP Manual</td><td>$6–8/day</td><td>Exact</td><td>colloidal silver for dogs, for cats, for pets, silver honey for dogs</td></tr>
+      <tr><td>SP — Discovery (Auto)</td><td>SP Auto</td><td>$5–7/day</td><td>Auto (Close Match)</td><td>Search term mining, organic rank signal</td></tr>
+      <tr><td>ASIN Targeting</td><td>SP Manual</td><td>$4–8/day</td><td>Product targeting</td><td>Competitor PDP conquest (Silver Miracles, Triquetra)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="stat-grid" style="grid-template-columns: repeat(3,1fr);">
+    <div class="stat-card">
+      <div class="stat-value" style="color:#92400e">$33–50</div>
+      <div class="stat-label">Total Daily Budget</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" style="color:#1e3a8a">$1,000–1,500</div>
+      <div class="stat-label">Monthly Ad Spend</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" style="color:#065f46">$38.99</div>
+      <div class="stat-label">Product Price</div>
+    </div>
+  </div>
+
+  <div class="callout blue">
+    <div class="callout-title">Bid Strategy Detail</div>
+    <ul style="margin:0;">
+      <li><strong>Tier 1 (Core Silver):</strong> Start at suggested bid ($1.59–$1.95). Adjust after 7 days based on impression share and click data.</li>
+      <li><strong>Tier 2 (Pet Use Case):</strong> Start at 80% of suggested bid. These keywords are less directly intent-matched to our product — we need to earn the click before paying full rate.</li>
+      <li><strong>Tier 3 (Silver+Pet):</strong> Bid at 110–120% of suggested. These convert best. Own position 1–2 for these terms regardless of cost.</li>
+      <li><strong>ASIN targeting:</strong> $0.55–$0.80 CPC. Volume play, not conversion play.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- SECTION 4: PROJECTIONS -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <span class="section-title">Realistic Projections — Month 1 & Month 2</span>
+  </div>
+
+  <p>These projections are grounded in three key variables: our <strong>current conversion rate limitation</strong> (low review count), our <strong>price point</strong> ($38.99 — higher than 80% of competitors), and the <strong>search volume available</strong> at our keywords. We have built conservative, realistic, and optimistic scenarios.</p>
+
+  <div class="callout red">
+    <div class="callout-title">Why Expectations Must Be Calibrated Carefully</div>
+    <ul style="margin:0;">
+      <li>The market average rating is <strong>4.6★ with 3,276 reviews</strong>. We have 4.6★ with 3 reviews. Buyers can see this. CVR will be suppressed until we reach ~15–20 reviews minimum.</li>
+      <li>Our price ($38.99) places us in the top price tier which collectively does ~2,400 units/month across 6 ASINs — a smaller but high-margin segment. The bulk of the market (54,000 units/month) sits at $15–25. <strong>We are not competing for that buyer.</strong> The $15–25 bracket is now dominated by SILVER GRADE (new but scaling fast with aggressive review generation) and Absorbine Silver Honey. A shopper who is price-sensitive will not choose us. We need to reach buyers who value the pet-specific, USA-made, premium positioning — a smaller but real audience.</li>
+      <li>Amazon's algorithm takes 4–8 weeks to build organic rank for a new/reactivated listing. PPC is seeding that rank, not replacing it.</li>
+      <li>Vine reviews are still pending for some of the 30 enrolled units. As those arrive, CVR will improve meaningfully — which is why Month 2 projections are substantially stronger.</li>
+    </ul>
+  </div>
+
+  <div class="phase-block">
+    <div class="phase-header" style="background:rgba(217,119,6,0.05);">
+      <div class="phase-num" style="background:rgba(217,119,6,0.1);color:var(--accent2);">M1</div>
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:#111827;color:#92400e;">Month 1 — Foundation Phase (May–June)</div>
+        <div style="font-size:12px;color:#4b5563;">Objective: Build data, seed organic rank, start generating initial reviews</div>
+      </div>
+    </div>
+    <div class="phase-body">
+      <p style="margin-bottom:12px;font-size:13.5px;color:#4b5563;">With 3–5 reviews at the start of the month, our CVR on PPC will be low — estimated 2–4% on direct category terms and 1–2% on broader pet health terms. This is expected and normal. The goal is not profitability — it is rank signal, visibility, and generating the first wave of organic sales.</p>
+
+      <table class="proj-table">
+        <thead><tr><th>Metric</th><th>Conservative</th><th>Realistic</th><th>Optimistic</th></tr></thead>
+        <tbody>
+          <tr><td>PPC Sales (units)</td><td>15–20</td><td>25–35</td><td>40–55</td></tr>
+          <tr><td>Organic Sales (units)</td><td>3–5</td><td>8–12</td><td>15–20</td></tr>
+          <tr><td><strong>Total Units/mo</strong></td><td>18–25</td><td class="proj-highlight">33–47</td><td>55–75</td></tr>
+          <tr><td><strong>Revenue</strong></td><td>$700–975</td><td class="proj-highlight">$1,287–1,833</td><td>$2,145–2,925</td></tr>
+          <tr><td>Ad Spend</td><td>$900</td><td>$1,100</td><td>$1,400</td></tr>
+          <tr><td><strong>PPC ACOS</strong></td><td>80–120%</td><td class="proj-highlight">60–90%</td><td>40–60%</td></tr>
+          <tr><td><strong>TACOS</strong></td><td>60–90%</td><td class="proj-highlight">45–70%</td><td>30–45%</td></tr>
+          <tr><td>Reviews gained (Vine)</td><td>3–5 new</td><td>6–10 new</td><td>10–15 new</td></tr>
+          <tr><td>Avg organic rank (core terms)</td><td class="proj-muted">Page 3–4</td><td class="proj-muted">Page 2–3</td><td class="proj-muted">Page 1–2</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout yellow" style="margin-top:14px;">
+        <div class="callout-title">Month 1 ACOS Expectation — Why It Will Be High</div>
+        A 60–90% ACOS in Month 1 is <strong>expected and acceptable</strong>. This is not a signal that PPC is failing — it is the cost of building rank and data for a new listing with minimal reviews. Every competitor you see with sub-30% ACOS today paid 80–120% ACOS in their first 60 days. The break-even ACOS on our product (assuming ~30% margin after fees) is approximately 30%. We are not at break-even in Month 1. We are investing.
+      </div>
+    </div>
+  </div>
+
+  <div class="phase-block" style="margin-top:20px;">
+    <div class="phase-header" style="background:rgba(5,150,105,0.05);">
+      <div class="phase-num" style="background:rgba(5,150,105,0.1);color:var(--green);">M2</div>
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:#111827;color:#065f46;">Month 2 — Growth Phase (June–July)</div>
+        <div style="font-size:12px;color:#4b5563;">Objective: Scale what's working, reduce ACOS, introduce SB/SD, accelerate organic velocity</div>
+      </div>
+    </div>
+    <div class="phase-body">
+      <p style="margin-bottom:12px;font-size:13.5px;color:#4b5563;">By Month 2, we expect <strong>15–25 total reviews</strong> as Vine completions come in. This changes the game. CVR on our best keywords should improve from 2–3% to 4–6%. We will also have 4–6 weeks of search term data from auto campaigns — allowing us to cut wasted spend and double down on converting terms. SB Video ads will be introduced.</p>
+
+      <table class="proj-table">
+        <thead><tr><th>Metric</th><th>Conservative</th><th>Realistic</th><th>Optimistic</th></tr></thead>
+        <tbody>
+          <tr><td>PPC Sales (units)</td><td>30–40</td><td>50–70</td><td>80–110</td></tr>
+          <tr><td>Organic Sales (units)</td><td>10–15</td><td>20–30</td><td>35–50</td></tr>
+          <tr><td><strong>Total Units/mo</strong></td><td>40–55</td><td class="proj-highlight">70–100</td><td>115–160</td></tr>
+          <tr><td><strong>Revenue</strong></td><td>$1,560–2,145</td><td class="proj-highlight">$2,730–3,900</td><td>$4,485–6,240</td></tr>
+          <tr><td>Ad Spend</td><td>$1,000</td><td>$1,250</td><td>$1,500</td></tr>
+          <tr><td><strong>PPC ACOS</strong></td><td>45–65%</td><td class="proj-highlight">30–50%</td><td>20–35%</td></tr>
+          <tr><td><strong>TACOS</strong></td><td>30–45%</td><td class="proj-highlight">20–35%</td><td>12–22%</td></tr>
+          <tr><td>Reviews expected</td><td>15–20 total</td><td>20–30 total</td><td>30–40 total</td></tr>
+          <tr><td>Avg organic rank (core terms)</td><td class="proj-muted">Page 2</td><td class="proj-muted">Page 1–2</td><td class="proj-muted">Page 1</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout green" style="margin-top:14px;">
+        <div class="callout-title">Month 2 Triggers for Scaling</div>
+        We will scale aggressively in Month 2 <strong>only when</strong> these conditions are met: (1) At least 15 reviews with ≥4.3★ rating. (2) At least one keyword group showing consistent sub-40% ACOS over 14 days. (3) Organic rank detected on at least 3 core keywords. If these aren't met, we maintain conservative spend and let Vine do its work before throwing more budget at it.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 5: KEY KEYWORDS SHORTLIST -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <span class="section-title">Priority Keyword Shortlist</span>
+  </div>
+
+  <p>Below is our curated shortlist of launch keywords derived from the Cerebro data of the market's top ASIN (Sovereign Silver — 45K+ reviews). These are keywords where either the top competitor <strong>organically ranks or appears as sponsored</strong>, meaning they're proven buyers are using these exact terms.</p>
+
+  <div class="callout blue">
+    <div class="callout-title">How These Were Selected</div>
+    Filtered from 5,611 keywords to those with: (1) SV ≥ 200, (2) relevant to colloidal silver or pet care, (3) competitor ranked organically or via sponsored. Irrelevant keywords (silver bracelet, hot dog, silver polish, etc.) were removed. These are the terms actual buyers are using when they end up purchasing in our category.
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <div class="card-title" style="margin-bottom:12px;">🎯 Tier 1 — Core Silver Category (Start Exact + Phrase)</div>
+    <div class="kw-row"><span class="kw-name">colloidal silver</span><span class="kw-sv">SV: 45,438</span><span class="kw-bid">$1.59</span><span class="kw-tag kw-exact">EXACT</span><span class="kw-tag kw-phrase">PHRASE</span></div>
+    <div class="kw-row"><span class="kw-name">colloidal silver liquid</span><span class="kw-sv">SV: 9,642</span><span class="kw-bid">$1.95</span><span class="kw-tag kw-exact">EXACT</span><span class="kw-tag kw-phrase">PHRASE</span></div>
+    <div class="kw-row"><span class="kw-name">colloidal silver spray</span><span class="kw-sv">SV: 7,166</span><span class="kw-bid">$1.76</span><span class="kw-tag kw-exact">EXACT</span><span class="kw-tag kw-phrase">PHRASE</span></div>
+    <div class="kw-row"><span class="kw-name">colloidal silver gel</span><span class="kw-sv">SV: 4,291</span><span class="kw-bid">$1.57</span><span class="kw-tag kw-exact">EXACT</span></div>
+    <div class="kw-row"><span class="kw-name">sovereign silver colloidal silver</span><span class="kw-sv">SV: 4,802</span><span class="kw-bid">$1.54</span><span class="kw-tag kw-phrase">PHRASE</span></div>
+    <div class="kw-row"><span class="kw-name">sovereign silver</span><span class="kw-sv">SV: 4,787</span><span class="kw-bid">$1.46</span><span class="kw-tag kw-exact">EXACT</span></div>
+    <div class="kw-row"><span class="kw-name">silver honey</span><span class="kw-sv">SV: 6,018</span><span class="kw-bid">$1.57</span><span class="kw-tag kw-exact">EXACT</span><span class="kw-tag kw-phrase">PHRASE</span></div>
+    <div class="kw-row"><span class="kw-name">silver honey rapid wound repair</span><span class="kw-sv">SV: 4,136</span><span class="kw-bid">$1.96</span><span class="kw-tag kw-exact">EXACT</span></div>
+    <div class="kw-row"><span class="kw-name">nano silver colloidal silver</span><span class="kw-sv">SV: 568</span><span class="kw-bid">$1.72</span><span class="kw-tag kw-exact">EXACT</span></div>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <div class="card-title" style="margin-bottom:12px;">🐾 Tier 2 — Pet Use Case / Problem-Based (Phrase + Exact)</div>
+    <div class="kw-row"><span class="kw-name">hot spot treatment for dogs</span><span class="kw-sv">SV: 15,569</span><span class="kw-bid">$2.63</span><span class="kw-tag kw-phrase">PHRASE</span><span class="kw-tag kw-exact">EXACT</span></div>
+    <div class="kw-row"><span class="kw-name">dog yeast infection treatment</span><span class="kw-sv">SV: 23,854</span><span class="kw-bid">$2.94</span><span class="kw-tag kw-phrase">PHRASE</span></div>
+    <div class="kw-row"><span class="kw-name">dog wound care</span><span class="kw-sv">SV: 5,721</span><span class="kw-bid">$1.98</span><span class="kw-tag kw-phrase">PHRASE</span><span class="kw-tag kw-exact">EXACT</span></div>
+    <div class="kw-row"><span class="kw-name">dog ear drops</span><span class="kw-sv">SV: 5,718</span><span class="kw-bid">$3.16</span><span class="kw-tag kw-phrase">PHRASE</span></div>
+    <div class="kw-row"><span class="kw-name">ear drops for dogs</span><span class="kw-sv">SV: 5,718</span><span class="kw-bid">$2.99</span><span class="kw-tag kw-exact">EXACT</span></div>
+    <div class="kw-row"><span class="kw-name">ear infection treatment for dogs</span><span class="kw-sv">SV: 5,721</span><span class="kw-bid">$3.26</span><span class="kw-tag kw-phrase">PHRASE</span></div>
+    <div class="kw-row"><span class="kw-name">dog itching skin relief</span><span class="kw-sv">SV: 7,539</span><span class="kw-bid">$3.59</span><span class="kw-tag kw-phrase">PHRASE</span></div>
+    <div class="kw-row"><span class="kw-name">hot spot spray for dogs</span><span class="kw-sv">SV: 5,050</span><span class="kw-bid">$2.40</span><span class="kw-tag kw-exact">EXACT</span><span class="kw-tag kw-phrase">PHRASE</span></div>
+    <div class="kw-row"><span class="kw-name">dog hot spot treatment</span><span class="kw-sv">SV: 4,802</span><span class="kw-bid">$2.71</span><span class="kw-tag kw-exact">EXACT</span></div>
+    <div class="kw-row"><span class="kw-name">dog wound spray</span><span class="kw-sv">SV: 2,546</span><span class="kw-bid">$1.93</span><span class="kw-tag kw-exact">EXACT</span></div>
+    <div class="kw-row"><span class="kw-name">dog antiseptic spray</span><span class="kw-sv">SV: 2,202</span><span class="kw-bid">$2.18</span><span class="kw-tag kw-exact">EXACT</span></div>
+    <div class="kw-row"><span class="kw-name">ear mites treatment for dogs</span><span class="kw-sv">SV: 6,814</span><span class="kw-bid">$3.19</span><span class="kw-tag kw-phrase">PHRASE</span></div>
+    <div class="kw-row"><span class="kw-name">liquid bandage for dogs</span><span class="kw-sv">SV: 4,288</span><span class="kw-bid">$2.09</span><span class="kw-tag kw-phrase">PHRASE</span></div>
+    <div class="kw-row"><span class="kw-name">wound care for dogs</span><span class="kw-sv">SV: 2,979</span><span class="kw-bid">$2.01</span><span class="kw-tag kw-exact">EXACT</span></div>
+    <div class="kw-row"><span class="kw-name">cat wound care</span><span class="kw-sv">SV: 2,979</span><span class="kw-bid">$2.12</span><span class="kw-tag kw-exact">EXACT</span></div>
+    <div class="kw-row"><span class="kw-name">dog uti treatment</span><span class="kw-sv">SV: 3,377</span><span class="kw-bid">$3.43</span><span class="kw-tag kw-phrase">PHRASE</span></div>
+    <div class="kw-row"><span class="kw-name">silver honey for dogs</span><span class="kw-sv">SV: 2,450</span><span class="kw-bid">$1.95</span><span class="kw-tag kw-exact">EXACT</span></div>
+    <div class="kw-row"><span class="kw-name">dog hot spot spray</span><span class="kw-sv">SV: 2,200</span><span class="kw-bid">$2.49</span><span class="kw-tag kw-exact">EXACT</span></div>
+  </div>
+
+  <div class="card" style="margin-top:16px;">
+    <div class="card-title" style="margin-bottom:12px;">🐶🐱 Tier 3 — Silver + Pet (Exact Only — Highest Intent)</div>
+    <div class="kw-row"><span class="kw-name">colloidal silver for dogs</span><span class="kw-sv">SV: 988</span><span class="kw-bid">$2.69</span><span class="kw-tag kw-exact">EXACT</span></div>
+    <div class="kw-row"><span class="kw-name">colloidal silver for cats</span><span class="kw-sv">SV: 575</span><span class="kw-bid">$2.73</span><span class="kw-tag kw-exact">EXACT</span></div>
+    <div class="kw-row"><span class="kw-name">colloidal silver spray for dogs</span><span class="kw-sv">SV: 504</span><span class="kw-bid">$2.38</span><span class="kw-tag kw-exact">EXACT</span></div>
+    <div class="kw-row"><span class="kw-name">colloidal silver for pets</span><span class="kw-sv">SV: 354</span><span class="kw-bid">—</span><span class="kw-tag kw-exact">EXACT</span></div>
+    <div class="kw-row"><span class="kw-name">holistic pet care colloidal silver</span><span class="kw-sv">SV: 330</span><span class="kw-bid">—</span><span class="kw-tag kw-exact">EXACT</span></div>
+    <div class="kw-row"><span class="kw-name">colloidal silver dogs</span><span class="kw-sv">SV: 378</span><span class="kw-bid">—</span><span class="kw-tag kw-exact">EXACT</span></div>
+    <div class="kw-row"><span class="kw-name">colloidal silver eye drops for dogs</span><span class="kw-sv">SV: 110</span><span class="kw-bid">—</span><span class="kw-tag kw-exact">EXACT</span></div>
+  </div>
+
+  <div class="callout yellow" style="margin-top:16px;">
+    <div class="callout-title">⚡ Keywords to Watch — Negative Match Targets</div>
+    The following will be added as <strong>negative exact</strong> from day one to avoid irrelevant clicks: "hot dog", "silver bracelet", "silver polish", "silver ring", "silver necklace", "sterling silver", "silver paint", "silver glitter", "colloidal oatmeal", "silver corset", "centrum silver". These appear in the Cerebro data as keywords Sovereign Silver inadvertently ranks for and we must pre-emptively block them.
+  </div>
+</div>
+
+<!-- SECTION 6: OPTIMIZATION RHYTHM -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <span class="section-title">Weekly Optimization Rhythm</span>
+  </div>
+
+  <table>
+    <thead><tr><th>Week</th><th>Actions</th><th>Decision Points</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Week 1</strong></td>
+        <td>Launch all SP campaigns. Set bids per tier strategy. All negative keywords in place from Day 1.</td>
+        <td>Monitor impressions — if low, raise bids 15–20%. If CTR very low (&lt;0.2%), flag listing copy for review.</td>
+      </tr>
+      <tr>
+        <td><strong>Week 2</strong></td>
+        <td>First search term report review. Add any converting search terms as exact. Add non-converting or irrelevant terms as negatives.</td>
+        <td>Any keyword with 10+ clicks and 0 conversions gets bid reduced 30% or paused. Any keyword with &lt;5% ACOS gets bid raised 20%.</td>
+      </tr>
+      <tr>
+        <td><strong>Week 3</strong></td>
+        <td>Mid-month budget assessment. Shift budget from underperforming campaigns to top performers. Check organic rank on core terms.</td>
+        <td>If Vine reviews not coming in, flag to client. If rating drops below 4.0, pause aggressive campaigns immediately.</td>
+      </tr>
+      <tr>
+        <td><strong>Week 4</strong></td>
+        <td>End of Month 1 full audit. Prepare Month 2 plan. Begin SB Video creative preparation if 10+ reviews achieved.</td>
+        <td>Go/no-go on scaling budget for Month 2. Threshold: 15+ reviews, any keyword group at &lt;50% ACOS.</td>
+      </tr>
+      <tr>
+        <td><strong>Week 5–6</strong></td>
+        <td>Launch SB Video + SB Headline campaigns. Introduce SD competitor targeting. Scale top SP campaigns by 20–30%.</td>
+        <td>Track TACOS (not just ACOS). If organic sales growing, PPC spend can actually decrease while maintaining velocity.</td>
+      </tr>
+      <tr>
+        <td><strong>Week 7–8</strong></td>
+        <td>Month 2 full optimization. Identify top 5 converting keywords and consider Portfolio bid strategy. Evaluate Vine completions and organic BSR movement.</td>
+        <td>Target: BSR &lt;5,000 in Pet Supplies sub-category on at least one node by end of Month 2.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- SECTION 7: SUMMARY -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <span class="section-title">Summary & Honest Outlook</span>
+  </div>
+
+  <div class="two-col">
+    <div class="callout green">
+      <div class="callout-title">What's Working in Our Favour</div>
+      <ul style="margin:0;">
+        <li>The pet-silver crossover niche is genuinely underserved — no dominant pet-specific SKU from the major players</li>
+        <li>Our 4.6★ rating from Vine reviews is strong social proof even at 3 reviews — the quality bar is set</li>
+        <li>$38.99 premium price = higher margin to absorb early-stage ACOS</li>
+        <li>500ml value size differentiates from small-bottle competitors</li>
+        <li>USA-made positioning resonates with the holistic pet care buyer</li>
+        <li>More Vine units still pending — review count growing naturally without additional cost</li>
+      </ul>
+    </div>
+    <div class="callout red">
+      <div class="callout-title">What's Working Against Us</div>
+      <ul style="margin:0;">
+        <li>3 reviews vs competitors with 7,000–45,000. CVR gap is real and material in Month 1</li>
+        <li>Premium price ($38.99) puts us in a segment doing only ~2,400 units/month vs 54,000 in the $15–25 range — our audience is smaller by design</li>
+        <li><strong>SILVER GRADE is a serious new entrant to watch</strong> — launched June 2025, already at 5,334 units/month on their top SKU with 1,721 reviews. They proved new entrants can scale fast in this niche but they did it at $20 with aggressive review velocity</li>
+        <li>Absorbine Silver Honey owns the hot spot segment with a trusted equine brand — these keywords will be competitive</li>
+        <li>Broader pet health keywords (hot spot, ear drops) are competitive with $2.50–$3.50 bids — expensive without proven CVR</li>
+        <li>PPC cannot substitute for organic trust in the pet product category. Buyers research heavily.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout blue" style="margin-top:16px;">
+    <div class="callout-title">Our Realistic 2-Month Target</div>
+    <strong>Month 1:</strong> 30–45 total units sold. TACOS 50–70%. 8–15 reviews total. Organic rank emerging on 3–5 keywords. This is a success — even if revenue doesn't cover spend.<br><br>
+    <strong>Month 2:</strong> 70–100 total units sold. TACOS 20–35%. 20–30 reviews. First signs of organic velocity. Break-even approaching on PPC. This is the inflection point.<br><br>
+    <strong>Beyond Month 2:</strong> With 25–40 reviews and established organic rank, ACOS should naturally compress to 25–35% and the account becomes self-sustaining. The investment made in Months 1–2 is what enables that outcome. This is the standard trajectory for premium products in competitive Amazon categories.
+  </div>
+
+  <p style="margin-top:20px;font-size:13px;color:var(--muted);font-family:'DM Mono',monospace;">Prepared by: Hassan Iftikhar, PPC Manager — AMZ One Step &nbsp;|&nbsp; May 2026 &nbsp;|&nbsp; ASIN: B0F9Z3SPH3</p>
+</div>
+
+</div>
+</body>
+</html>
